@@ -1,0 +1,7 @@
+Security vulnerabilities found in payment/user service code - need fixes ASAP
+
+Our app in the `issue` folder has hardcoded secrets in config.py, SQL injection risk in user_service.py, and missing validation in payment_service.py. Security team flagged these during review.
+
+Create a new `issue_fixed` folder with the fixes (don't touch the original issue folder). Use environment variables for secrets, parameterized queries for SQL, and add proper input validation.
+
+All tests in the `tests` folder must pass - run them automatically and save results to `logs` folder with timestamps. Don't modify any existing tests.

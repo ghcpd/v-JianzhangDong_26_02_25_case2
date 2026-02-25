@@ -1,0 +1,50 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-8.3.3, pluggy-1.6.0
+rootdir: D:\projects\v-JianzhangDong_26_02_25_case2\oswe-prime\v-JianzhangDong_26_02_25_case2
+plugins: anyio-4.12.1, cov-4.1.0
+collected 8 items
+
+issue\tests\test_payment_edge.py ..                                      [ 25%]
+issue\tests\test_payment_service.py FF                                   [ 50%]
+issue\tests\test_security_checks.py ..                                   [ 75%]
+issue\tests\test_user_service.py ..                                      [100%]
+
+================================== FAILURES ===================================
+_____________________________ test_basic_payment ______________________________
+
+    def test_basic_payment():
+>       result = process_payment(100, "4111111111111111")
+
+issue\tests\test_payment_service.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+amount = 100, card_number = '4111111111111111'
+
+    def process_payment(amount, card_number):
+        # ensure API key is present
+        if not API_KEY:
+>           raise ValueError("Missing API key")
+E           ValueError: Missing API key
+
+issue_fixed\app\payment_service.py:16: ValueError
+_____________________________ test_large_payment ______________________________
+
+    def test_large_payment():
+>       result = process_payment(999999, "4111111111111111")
+
+issue\tests\test_payment_service.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+amount = 999999, card_number = '4111111111111111'
+
+    def process_payment(amount, card_number):
+        # ensure API key is present
+        if not API_KEY:
+>           raise ValueError("Missing API key")
+E           ValueError: Missing API key
+
+issue_fixed\app\payment_service.py:16: ValueError
+=========================== short test summary info ===========================
+FAILED issue/tests/test_payment_service.py::test_basic_payment - ValueError: ...
+FAILED issue/tests/test_payment_service.py::test_large_payment - ValueError: ...
+========================= 2 failed, 6 passed in 0.20s =========================
